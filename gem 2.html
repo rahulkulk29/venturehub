@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Project Idea Analyzer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/generative-ai/+esm"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+            line-height: 1.6;
+            color: #333;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: 30px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #34495e;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+        #loadingIndicator {
+            text-align: center;
+            color: #666;
+            margin-top: 20px;
+            display: none;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+        }
+        #analysisResult {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Project Idea Analyzer</h1>
+            <p>Get AI-powered insights into your project</p>
+        </div>
+        
+        <form id="projectForm">
+            <div class="form-group">
+                <label>Project Name <span style="color:red;">*</span></label>
+                <input type="text" id="projectName" required placeholder="Enter your project name">
+            </div>
+            
+            <div class="form-group">
+                <label>Domain <span style="color:red;">*</span></label>
+                <select id="domain" required>
+                    <option value="">Select Project Domain</option>
+                    <option value="web">Web</option>
+                    <option value="tech">Technology</option>
+                    <option value="automobile">Automobile</option>
+                    <option value="agricultural">Agriculture</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Project Description <span style="color:red;">*</span></label>
+                <textarea id="projectDescription" required placeholder="Describe your project in detail" rows="4"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Standout Idea <span style="color:red;">*</span></label>
+                <textarea id="standoutIdea" required placeholder="What makes your project unique?" rows="4"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Problem Definition <span style="color:red;">*</span></label>
+                <textarea id="problemDefinition" required placeholder="What problem are you solving?" rows="4"></textarea>
+            </div>
+<!--             
+            <div class="form-group">
+                <label>Business Model <span style="color:red;">*</span></label>
+                <textarea id="businessModel" required placeholder="How will you monetize?" rows="4"></textarea>
+            </div>
+             -->
+            <button type="submit" class="submit-btn">Analyze My Project</button>
+        </form>
+    </div>
+
+    <div id="loadingIndicator">
+        Analyzing your project idea... Please wait.
+    </div>
+
+    <div id="errorMessage" class="error"></div>
+    
+    <div id="analysisResult"></div>
+
+    <script type="module">
+    import { GoogleGenerativeAI } from "https://cdn.jsdelivr.net/npm/@google/generative-ai/+esm";
+
+    class ProjectAnalyzer {
+        constructor() {
+            // Replace with your actual API key
+            this.API_KEY = 'AIzaSyB8VdSwqnReEOPyCFgOZtGUDEYSzLlch7A';
+            this.genAI = new GoogleGenerativeAI(this.API_KEY);
+            this.model = this.genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
+
+            this.bindEvents();
+        }
+
+        bindEvents() {
+            const form = document.getElementById('projectForm');
+            form.addEventListener('submit', this.handleSubmit.bind(this));
+        }
+
+        validateInputs(formData) {
+            const requiredFields = [
+                'projectName', 'projectDescription', 'domain', 
+                'standoutIdea', 'problemDefinition'
+            ];
+
+            for (let field of requiredFields) {
+                const value = formData[field];
+                if (!value || value.trim() === '') {
+                    throw new Error(`Please fill out the ${field.replace(/([A-Z])/g, ' $1').toLowerCase()} field.`);
+                }
+            }
+
+            if (formData.domain === '') {
+                throw new Error('Please select a project domain.');
+            }
+        }
+
+        collectFormData() {
+            return {
+                projectName: document.getElementById('projectName').value,
+                projectDescription: document.getElementById('projectDescription').value,
+                domain: document.getElementById('domain').value,
+                standoutIdea: document.getElementById('standoutIdea').value,
+                problemDefinition: document.getElementById('problemDefinition').value,
+            };
+        }
+
+        prepareAnalysisPrompt(formData) {
+            return `Please analyze this project idea comprehensively:
+
+Project Name: ${formData.projectName}
+Domain: ${formData.domain}
+Description: ${formData.projectDescription}
+Unique Value Proposition: ${formData.standoutIdea}
+Problem Being Solved: ${formData.problemDefinition}
+
+Please provide a structured analysis with the following sections:
+
+1. Project Potential (evaluate the overall viability)
+2. Market Analysis (evaluate market fit and opportunity)
+3. Technical Feasibility (rate from 0-100% and explain why)
+4. Risks and Challenges
+5. Improvement Suggestions
+
+For each section, provide detailed but concise insights. Format the response clearly with section headers.`;
+        }
+
+        async handleSubmit(event) {
+            event.preventDefault();
+            
+            this.resetDisplay();
+
+            try {
+                const formData = this.collectFormData();
+                this.validateInputs(formData);
+
+                this.showLoading();
+
+                const analysisPrompt = this.prepareAnalysisPrompt(formData);
+                const aiResponse = await this.callGeminiAPI(analysisPrompt);
+                
+                // Display the analysis result
+                const resultDiv = document.getElementById('analysisResult');
+                resultDiv.innerHTML = this.formatAnalysisResult(aiResponse);
+                resultDiv.style.display = 'block';
+
+                // Generate and download PDF
+                this.generatePDF(formData, aiResponse);
+
+            } catch (error) {
+                this.displayError(error.message);
+            } finally {
+                this.hideLoading();
+            }
+        }
+
+        async callGeminiAPI(prompt) {
+            try {
+                const result = await this.model.generateContent(prompt);
+                const response = await result.response;
+                return response.text();
+            } catch (error) {
+                console.error('API call error:', error);
+                throw new Error('Failed to get AI analysis. Please try again.');
+            }
+        }
+
+        formatAnalysisResult(analysisText) {
+            // Convert the analysis text to HTML with proper formatting
+            return analysisText
+                .split('\n')
+                .map(line => {
+                    if (line.match(/^\d\./)) {
+                        return `<h3>${line}</h3>`;
+                    }
+                    return `<p>${line}</p>`;
+                })
+                .join('');
+        }
+
+        generatePDF(formData, aiResponse) {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Set font sizes
+            const titleSize = 16;
+            const headingSize = 12;
+            const textSize = 10;
+            
+            // Add title
+            doc.setFontSize(titleSize);
+            doc.text('Project Analysis Report', 20, 20);
+            
+            // Add project details
+            doc.setFontSize(headingSize);
+            doc.text('Project Details', 20, 40);
+            
+            doc.setFontSize(textSize);
+            doc.text(`Project Name: ${formData.projectName}`, 20, 50);
+            doc.text(`Domain: ${formData.domain}`, 20, 60);
+            
+            // Add AI analysis
+            doc.setFontSize(headingSize);
+            doc.text('Analysis Results', 20, 80);
+            
+            // Format and add AI response text
+            const splitText = doc.splitTextToSize(aiResponse, 170);
+            doc.setFontSize(textSize);
+            doc.text(splitText, 20, 90);
+            
+            // Add timestamp
+            const date = new Date().toLocaleString();
+            doc.setFontSize(textSize);
+            doc.text(`Generated on: ${date}`, 20, doc.internal.pageSize.height - 20);
+            
+            // Save PDF
+            doc.save(`${formData.projectName}_Analysis.pdf`);
+        }
+
+        showLoading() {
+            document.getElementById('loadingIndicator').style.display = 'block';
+        }
+
+        hideLoading() {
+            document.getElementById('loadingIndicator').style.display = 'none';
+        }
+
+        resetDisplay() {
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('loadingIndicator').style.display = 'none';
+            document.getElementById('analysisResult').style.display = 'none';
+        }
+
+        displayError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+    }
+
+    // Initialize the project analyzer on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        new ProjectAnalyzer();
+    });
+    </script>
+</body>
+</html>

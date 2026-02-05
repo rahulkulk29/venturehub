@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Homepage</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <!-- Hamburger Menu for Mobile -->
+    <div class="hamburger-menu" onclick="toggleSidebar()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <!-- <div class="sidebar">
+        <div class="sidebar-logo">
+            <h2>VentureHub</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active">Home</li>
+            <li>Profile</li>
+            <li>Incubators</li>
+            <li>About Us</li>
+            <li>Contact Us</li>
+            <li><a href="http://127.0.0.1:5500/userdash.html"style="color: inherit; text-decoration: none;">User Dashboard</a></li>
+        </ul>
+    </div> -->
+    <div class="page-container">
+        <div class="sidebar">
+            <div class="logo">
+                <img src="https://i.ibb.co/x27Z2J5/a-logo-for-a-website-called-venturehub-t-h6ii-UVC4-RHCaicw4-Cbi-Wpw-7-Rgw-Sdxv-TJut-M4-J4h-Mr-C-Q.jpg" alt="StartupSync Logo">
+                <p class="tagline">Bringing Startups and Investors Together for a Brighter Future</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="http://127.0.0.1:5500/home.html">Home</a></li>
+                <li><a href="http://127.0.0.1:5500/profile.html">Profile</a></li>
+                <li><a href="http://127.0.0.1:5500/incubators.html">Incubators</a></li>
+                <li><a href="http://127.0.0.1:5500/userdash.html">Dashboard</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <h1>Today's Highlights</h1>
+        
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="newsLoader">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- News Highlights Section -->
+        <div class="news-highlights" id="newsContainer">
+            <!-- News cards will be dynamically inserted here -->
+        </div>
+
+        <!-- Create Project Button -->
+        <a href="http://127.0.0.1:5500/gem%202.html" class="create-project-btn">+ Create Project</a>
+    </div>
+
+    <script>
+        // Sidebar Toggle for Mobile
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Simulated News Data Fetch
+        const newsData = [
+            {
+                title: "New Startup Ecosystem Emerging",
+                description: "A new wave of innovative startups is transforming the tech landscape.",
+                link: "#"
+            },
+            {
+                title: "Innovative Incubator Programs",
+                description: "Top incubators sharing strategies for startup success.",
+                link: "#"
+            },
+            {
+                title: "Funding Trends in 2024",
+                description: "Insights into the latest venture capital investment trends.",
+                link: "#"
+            },
+            {
+                title: "Technology Innovation Summit",
+                description: "Upcoming global summit showcasing cutting-edge technologies.",
+                link: "#"
+            }
+        ];
+
+        // Dynamic News Card Generation
+        function generateNewsCards() {
+            const newsContainer = document.getElementById('newsContainer');
+            const newsLoader = document.getElementById('newsLoader');
+
+            // Simulate loading delay
+            setTimeout(() => {
+                newsLoader.style.display = 'none';
+                
+                newsData.forEach(news => {
+                    const card = document.createElement('div');
+                    card.classList.add('news-card');
+                    card.innerHTML = `
+                        <h3>${news.title}</h3>
+                        <p>${news.description}</p>
+                        <a href="${news.link}" class="read-more">Read More →</a>
+                    `;
+                    newsContainer.appendChild(card);
+                });
+            }, 1500);
+        }
+
+        // Active Menu Item Handling
+        document.querySelectorAll('.sidebar-menu li').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.sidebar-menu li').forEach(li => li.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+
+        // Initialize News Cards on Page Load
+        window.onload = generateNewsCards;
+    </script>
+</body>
+</html>

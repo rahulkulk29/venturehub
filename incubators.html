@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incubators</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      background-color: #f5f5f5;
+    }
+
+    /* Sidebar Styles */
+    /* .sidebar {
+      width: 250px;
+      height: 100vh;
+      background-color: #3498db;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding-top: 20px;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .sidebar nav ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar nav ul li {
+      margin: 15px 0;
+    }
+
+    .sidebar nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 1rem;
+      display: block;
+      padding: 10px 20px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    .sidebar nav ul li a:hover,
+    .sidebar nav ul li a.active {
+      background-color: #2980b9;
+    } */
+    .sidebar {
+    width: 250px;
+    background-color: white;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo img {
+    max-width: 150px;
+}
+
+.tagline {
+    color: #666;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.nav-links {
+    list-style: none;
+}
+
+.nav-links li {
+    margin-bottom: 10px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    display: block;
+    padding: 10px;
+    transition: background-color 0.3s;
+}
+
+.nav-links a:hover {
+    background-color: #f0f0f0;
+}
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+    /* Content Area Styles */
+    .main-content {
+      flex-grow: 1;
+      padding: 20px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-gap: 30px;
+      padding: 50px;
+    }
+
+    .card {
+      background-color: #fff;
+      padding: 30px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .card p {
+      margin-bottom: 15px;
+      color: #666;
+    }
+
+    @media (max-width: 992px) {
+      .container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Sidebar -->
+  <!-- <div class="sidebar">
+    <h2>VentureHub</h2>
+    <nav>
+      <ul>
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">Profile</a></li>
+        <li><a href="#">Incubators</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">User Dashboard</a></li>
+      </ul>
+    </nav>
+  </div> -->
+  <div class="page-container">
+    <div class="sidebar">
+        <div class="logo">
+            <img src="https://i.ibb.co/x27Z2J5/a-logo-for-a-website-called-venturehub-t-h6ii-UVC4-RHCaicw4-Cbi-Wpw-7-Rgw-Sdxv-TJut-M4-J4h-Mr-C-Q.jpg" alt="StartupSync Logo">
+            <p class="tagline">Bringing Startups and Investors Together for a Brighter Future</p>
+        </div>
+        <ul class="nav-links">
+            <li><a href="http://127.0.0.1:5500/home.html">Home</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+  <!-- Main Content -->
+  <div class="main-content">
+    <h1 style="text-align: center; margin-top: 20px; color: #333;">Incubators</h1>
+    <div class="container">
+      <!-- First Row of Cards -->
+      <div class="card" style="background-color: #f1f8e9;">
+        <h3>John Doe</h3>
+        <p>john.doe@example.com</p>
+        <p>Technology, AI, Robotics</p>
+      </div>
+      <div class="card" style="background-color: #e1f5fe;">
+        <h3>Jane Smith</h3>
+        <p>jane.smith@example.com</p>
+        <p>Marketing, Entrepreneurship, Fintech</p>
+      </div>
+      <div class="card" style="background-color: #f3e5f5;">
+        <h3>Bob Johnson</h3>
+        <p>bob.johnson@example.com</p>
+        <p>Healthcare, Biotech, Sustainability</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Second Row of Cards -->
+      <div class="card" style="background-color: #fff3e0;">
+        <h3>Emily Davis</h3>
+        <p>emily.davis@example.com</p>
+        <p>Design, UX, Mobile Apps</p>
+      </div>
+      <div class="card" style="background-color: #e8f5e9;">
+        <h3>Michael Lee</h3>
+        <p>michael.lee@example.com</p>
+        <p>E-commerce, Digital Marketing, Analytics</p>
+      </div>
+      <div class="card" style="background-color: #f1f8e9;">
+        <h3>Sarah Wilson</h3>
+        <p>sarah.wilson@example.com</p>
+        <p>Social Impact, Education, Non-Profit</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
